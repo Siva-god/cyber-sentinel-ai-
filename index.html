@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYBER SENTINEL AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#07111f;color:#eaf4ff;font-family:Arial,sans-serif}
+header{padding:22px;background:#101f33;border-bottom:1px solid #24405e}
+h1{margin:0;color:#42d9ff;font-size:25px}
+header p{color:#9fb5ca;font-size:13px}
+nav{display:flex;gap:10px;flex-wrap:wrap;padding:15px}
+nav button,.action{background:#15314c;color:white;border:1px solid #315a7c;padding:11px;border-radius:8px}
+main{padding:15px;max-width:1100px;margin:auto}
+.card{background:#102137;padding:18px;border:1px solid #254461;border-radius:12px;margin:12px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.number{font-size:27px;color:#42d9ff;font-weight:bold}
+label{display:block;margin:12px 0 6px}
+input,textarea,select{width:100%;padding:12px;border-radius:7px;border:1px solid #34536e;background:#091827;color:white}
+button{cursor:pointer}
+.action{margin-top:12px;background:#087eaa}
+.page{display:none}
+.page.active{display:block}
+.small{color:#9fb5ca;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{padding:10px;border-bottom:1px solid #31506a;text-align:left}
+</style>
+</head>
+<body>
+<header>
+<h1>◈ CYBER SENTINEL AI</h1>
+<p>AI-Powered Cybercrime Investigation Support System</p>
+</header>
+
+<nav>
+<button onclick="showPage('home')">Dashboard</button>
+<button onclick="showPage('evidence')">Evidence</button>
+<button onclick="showPage('detect')">Crime Detection</button>
+<button onclick="showPage('transactions')">Transactions</button>
+<button onclick="showPage('agent')">AI Agent</button>
+<button onclick="showPage('reports')">Reports</button>
+</nav>
+
+<main>
+<section id="home" class="page active">
+<h2>Investigation Dashboard</h2>
+<div class="cards">
+<div class="card">Evidence Records<div class="number" id="eCount">0</div></div>
+<div class="card">Test Sessions<div class="number" id="sCount">0</div></div>
+<div class="card">Transactions<div class="number">5</div></div>
+<div class="card">System Status<div class="number">DEMO</div></div>
+</div>
+<div class="card">
+<h3>Welcome to Cyber Sentinel AI</h3>
+<p>Collect synthetic evidence, classify cybercrime patterns and examine simulated transaction relationships.</p>
+<p class="small">Demonstration only. No real police or bank database is connected.</p>
+</div>
+</section>
+
+<section id="evidence" class="page">
+<h2>Evidence Collection</h2>
+<div class="card">
+<label>Session ID</label>
+<input id="session" placeholder="Example: TEST-001">
+<label>Crime Category</label>
+<select id="category">
+<option>Phishing</option><option>Fake Customer Care</option>
+<option>Investment Scam</option><option>Mule Account Pattern</option>
+<option>Other</option>
+</select>
+<label>Activity Details</label>
+<textarea id="activity" placeholder="Enter synthetic test evidence"></textarea>
+<button class="action" onclick="addEvidence()">Save Test Evidence</button>
+<p id="saveMsg"></p>
+</div>
+<div class="card"><h3>Evidence Records</h3><div id="evidenceList">No records yet.</div></div>
+</section>
+
+<section id="detect" class="page">
+<h2>Cybercrime Pattern Detection</h2>
+<div class="card">
+<label>Enter test activity</label>
+<textarea id="crimeText" placeholder="Describe a simulated suspicious activity"></textarea>
+<button class="action" onclick="detectCrime()">Analyze Pattern</button>
+<h3 id="result">Waiting for input...</h3>
+<p class="small">Rule-based demonstration, not a validated AI detector.</p>
+</div>
+</section>
+
+<section id="transactions" class="page">
+<h2>Transaction Analysis</h2>
+<div class="card">
+<p>All entities and transactions below are fictional test data.</p>
+<table>
+<tr><th>Sender</th><th>Receiver</th><th>Channel</th><th>Amount</th></tr>
+<tr><td>VICTIM_TEST</td><td>BANK_A_TEST</td><td>Bank</td><td>₹10,000</td></tr>
+<tr><td>BANK_A_TEST</td><td>UPI_B_TEST</td><td>UPI</td><td>₹6,000</td></tr>
+<tr><td>BANK_A_TEST</td><td>WALLET_C_TEST</td><td>Wallet</td><td>₹4,000</td></tr>
+<tr><td>UPI_B_TEST</td><td>CARD_D_TEST</td><td>Card</td><td>₹3,000</td></tr>
+<tr><td>UPI_B_TEST</td><td>CRYPTO_E_TEST</td><td>Crypto</td><td>₹3,000</td></tr>
+</table>
+</div>
+</section>
+
+<section id="agent" class="page">
+<h2>Cyber Sentinel AI Agent</h2>
+<div class="card">
+<div id="chat">AI Agent: Hello! Ask about this demo project.</div>
+<label>Your Question</label>
+<input id="question" placeholder="Type your question">
+<button class="action" onclick="askAgent()">Ask AI Agent</button>
+<p class="small">This first version uses predefined answers. A real AI model will be connected later.</p>
+</div>
+</section>
+
+<section id="reports" class="page">
+<h2>Investigation Reports</h2>
+<div class="card">
+<p>Download your synthetic demo evidence.</p>
+<button class="action" onclick="downloadReport()">Download JSON Report</button>
+</div>
+</section>
+</main>
+
+<script>
+let evidence=[];
+
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+function addEvidence(){
+let session=document.getElementById('session').value.trim();
+let category=document.getElementById('category').value;
+let activity=document.getElementById('activity').value.trim();
+if(!session||!activity){alert("Enter Session ID and Activity");return;}
+evidence.push({session,category,activity,time:new Date().toISOString()});
+document.getElementById('eCount').innerText=evidence.length;
+document.getElementById('sCount').innerText=new Set(evidence.map(x=>x.session)).size;
+document.getElementById('evidenceList').innerHTML=
+evidence.map((x,i)=>`<p>${i+1}. ${x.session} — ${x.category}<br>${x.activity}</p>`).join('');
+document.getElementById('saveMsg').innerText="Test evidence saved.";
+}
+
+function detectCrime(){
+let t=document.getElementById('crimeText').value.toLowerCase();
+let category="Needs human review";
+if(/password|login|fake link|otp/.test(t))category="Possible Phishing Pattern";
+else if(/customer care|support|refund|helpline/.test(t))category="Possible Fake Customer Care Pattern";
+else if(/investment|guaranteed return|profit/.test(t))category="Possible Investment Scam Pattern";
+else if(/account rent|receive money|transfer money/.test(t))category="Possible Mule Account Pattern";
+document.getElementById('result').innerText=category;
+}
+
+function askAgent(){
+let q=document.getElementById('question').value.toLowerCase();
+let answer="I can explain only the synthetic data and demo features available in this prototype.";
+if(q.includes("evidence"))answer="Evidence module stores test session, category, activity and timestamp.";
+else if(q.includes("transaction"))answer="The demo contains five fictional transfers across Bank, UPI, Wallet, Card and Crypto.";
+else if(q.includes("risk"))answer="Risk indicators are for prioritizing human review. They do not prove guilt.";
+else if(q.includes("phishing"))answer="Phishing is a deceptive attempt to obtain sensitive information through fake messages or websites.";
+document.getElementById('chat').innerHTML="AI Agent: "+answer;
+}
+
+function downloadReport(){
+let data={project:"CYBER SENTINEL AI",type:"Synthetic Demo",evidence:evidence};
+let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+let a=document.createElement('a');
+a.href=URL.createObjectURL(blob);
+a.download="cyber_sentinel_demo_report.json";
+a.click();
+URL.revokeObjectURL(a.href);
+}
+</script>
+</body>
+</html>
